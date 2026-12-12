@@ -4,12 +4,16 @@
   "short_name": "Валюта+",
   "description": "Быстрый мобильный конвертер валют с автообновлением курса и встроенным калькулятором",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#2563eb",
   "lang": "ru",
   "categories": ["finance", "utilities"],
+  "prefer_related_applications": false,
+  "related_applications": [],
   "icons": [
     {
       "src": "./icon-192.png",
@@ -28,6 +32,22 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Мобильный конвертер валют и калькулятор"
+    },
+    {
+      "src": "./screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Конвертер валют на большом экране"
     }
   ]
 }
