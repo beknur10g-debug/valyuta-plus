@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Валюта+" />
+  <meta name="description" content="Удобный мобильный конвертер валют с автообновлением курса и встроенным калькулятором" />
+  <title>Валюта+ — Конвертер и Калькулятор</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.svg" alt="Валюта+" class="brand-icon" />
+        <div class="brand-text">
+          <h1 class="brand-title">Валюта+</h1>
+          <button type="button" class="status-pill" id="rate-status-btn" title="Нажмите для обновления курса">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Обновление...</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="install-btn" title="Установить на телефон" hidden aria-label="Установить приложение">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="fee-btn" title="Комиссия / Спред" aria-label="Настроить комиссию">
+          <span class="fee-badge" id="fee-badge" hidden>+0%</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="history-btn" title="История расчётов" aria-label="История расчётов">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="refresh-btn" title="Обновить курсы сейчас" aria-label="Обновить курсы">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="theme-btn" title="Сменить тему" aria-label="Сменить тему">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-grid">
+      <!-- Left / Top: Active Currency + Currency List -->
+      <section class="currencies-pane">
+        <!-- Active Currency Hero Card -->
+        <div class="active-card" id="active-card">
+          <div class="active-card-top">
+            <div class="active-currency-info">
+              <span class="currency-flag active-flag" id="active-flag"></span>
+              <div>
+                <div class="active-code-row">
+                  <span class="active-code" id="active-code">USD</span>
+                  <span class="active-tag">Основная</span>
+                </div>
+                <span class="active-name" id="active-name">Доллар США</span>
+              </div>
+            </div>
+            <div class="active-card-actions">
+              <button type="button" class="pill-btn" id="swap-btn" title="Поменять с предыдущей валютой">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                <span id="swap-target-code">RUB</span>
+              </button>
+              <button type="button" class="pill-btn" id="copy-active-btn" title="Скопировать сумму">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="active-display" id="active-display">
+            <div class="expression-line" id="expression-line">&nbsp;</div>
+            <div class="amount-line">
+              <span class="amount-value" id="amount-value">100</span>
+              <span class="amount-symbol" id="amount-symbol">$</span>
+            </div>
+          </div>
+
+          <div class="quick-chips" id="quick-chips">
+            <button type="button" class="chip" data-preset="100">100</button>
+            <button type="button" class="chip" data-preset="500">500</button>
+            <button type="button" class="chip" data-preset="1000">1 000</button>
+            <button type="button" class="chip" data-preset="5000">5 000</button>
+            <button type="button" class="chip" data-preset="10000">10 000</button>
+          </div>
+        </div>
+
+        <!-- Other Currencies List -->
+        <div class="currency-list-header">
+          <span>Конвертация во все валюты</span>
+          <span class="fee-info-inline" id="fee-info-inline" hidden>С учётом комиссии <strong id="fee-info-val">0%</strong></span>
+        </div>
+        <div class="currency-list" id="currency-list" role="list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- Right / Bottom: Built-in Calculator Keypad -->
+      <aside class="calculator-pane" id="calculator-pane">
+        <div class="calc-handle-bar" id="calc-toggle-bar">
+          <span class="calc-handle-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            Калькулятор
+          </span>
+          <button type="button" class="calc-collapse-btn" id="calc-collapse-btn" aria-label="Свернуть или развернуть калькулятор">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button type="button" class="key key-func" data-action="clear">C</button>
+          <button type="button" class="key key-func" data-action="backspace" aria-label="Удалить символ">⌫</button>
+          <button type="button" class="key key-func" data-op="%">%</button>
+          <button type="button" class="key key-op" data-op="/">÷</button>
+
+          <button type="button" class="key" data-digit="7">7</button>
+          <button type="button" class="key" data-digit="8">8</button>
+          <button type="button" class="key" data-digit="9">9</button>
+          <button type="button" class="key key-op" data-op="*">×</button>
+
+          <button type="button" class="key" data-digit="4">4</button>
+          <button type="button" class="key" data-digit="5">5</button>
+          <button type="button" class="key" data-digit="6">6</button>
+          <button type="button" class="key key-op" data-op="-">−</button>
+
+          <button type="button" class="key" data-digit="1">1</button>
+          <button type="button" class="key" data-digit="2">2</button>
+          <button type="button" class="key" data-digit="3">3</button>
+          <button type="button" class="key key-op" data-op="+">+</button>
+
+          <button type="button" class="key" data-digit="00">00</button>
+          <button type="button" class="key" data-digit="0">0</button>
+          <button type="button" class="key" data-action="decimal">.</button>
+          <button type="button" class="key key-eq" data-action="equals">=</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Commission / Spread Modal -->
+  <div class="modal-backdrop" id="fee-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-labelledby="fee-modal-title">
+      <div class="modal-header">
+        <h2 id="fee-modal-title">Комиссия / Спред (%)</h2>
+        <button type="button" class="icon-btn close-modal" data-close="fee-modal" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="modal-desc">Добавьте процент, чтобы сразу видеть реальную сумму с учётом комиссии банка или курса обменника.</p>
+      <div class="fee-presets">
+        <button type="button" class="fee-chip" data-fee="0">0% (ЦБ/Биржа)</button>
+        <button type="button" class="fee-chip" data-fee="1">+1%</button>
+        <button type="button" class="fee-chip" data-fee="2">+2%</button>
+        <button type="button" class="fee-chip" data-fee="3">+3%</button>
+        <button type="button" class="fee-chip" data-fee="5">+5%</button>
+      </div>
+      <div class="custom-fee-row">
+        <label for="custom-fee-input">Свой процент (%):</label>
+        <input type="number" id="custom-fee-input" min="-20" max="50" step="0.1" value="0" />
+      </div>
+      <button type="button" class="primary-btn" id="apply-fee-btn">Применить</button>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-backdrop" id="history-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-labelledby="history-modal-title">
+      <div class="modal-header">
+        <h2 id="history-modal-title">История расчётов</h2>
+        <div class="modal-header-actions">
+          <button type="button" class="text-btn" id="clear-history-btn">Очистить</button>
+          <button type="button" class="icon-btn close-modal" data-close="history-modal" aria-label="Закрыть">✕</button>
+        </div>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="empty-state">История пока пуста. Нажмите «=» или выберите сумму.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
