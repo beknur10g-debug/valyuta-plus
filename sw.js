@@ -1,11 +1,13 @@
-const CACHE_NAME = 'valyuta-plus-v2';
+const CACHE_NAME = 'valyuta-plus-v3';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
